@@ -1,0 +1,7 @@
+node_modules
+dist
+travel_budget_backend/.venv
+travel_budget_backend/db.sqlite3
+travel_budget_backend/staticfiles
+.git
+.env
