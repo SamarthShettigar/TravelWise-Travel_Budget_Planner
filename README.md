@@ -1,51 +1,57 @@
-# 🌍 TravelWise — Smart Travel Budget Planner
+# TravelWise — Smart Travel Budget Planner
 
-TravelWise is a full-stack travel budgeting web application built with **React + Vite + Tailwind CSS** on the frontend and **Django + Django REST Framework + SimpleJWT** on the backend.
+TravelWise is a full-stack travel budgeting web app built with **React + Vite + Tailwind CSS** on the frontend and **Django + Django REST Framework + SimpleJWT** on the backend.
 
-## ✨ Unique & Simple Features
-- **Emergency Safety Cushion & Spendable Cap**: Reserve a customizable % (0–30%) of your trip budget as an emergency buffer and track your true spendable funds.
-- **Smart Daily Pacing Meter**: Automatically calculates safe daily budget and status (`On Track`, `Fast Pace`, `In Cushion`, `Over Budget`, `Upcoming`).
-- **Group Split & Multi-Currency**: Plan in 8 currencies (`INR`, `USD`, `EUR`, `GBP`, `JPY`, `AED`, `THB`, `SGD`), set traveler count for per-person shares, and track who paid each expense.
-- **Value-of-Spend Tags**: Categorize every expense as `Essential`, `Experience`, or `Splurge` with visual analytics.
-- **Trip Style Presets & CSV Export**: One-click style presets (`Backpacker`, `Weekend Escape`, `Balanced`, `Luxury`, `Workation`), date-overlap detection, and CSV export.
-- **Instant Demo Traveler**: One-click demo login with pre-seeded sample trips and expenses.
-
----
-
-## 🛠️ Local Development
-
-### 1. Backend (Django)
-```bash
-uv venv travel_budget_backend/.venv --python 3.12
-uv pip install --python travel_budget_backend/.venv/Scripts/python.exe -r requirements.txt
-travel_budget_backend/.venv/Scripts/python.exe travel_budget_backend/manage.py migrate
-travel_budget_backend/.venv/Scripts/python.exe travel_budget_backend/manage.py runserver
-```
-
-### 2. Frontend (React + Vite)
-```bash
-npm install
-npm run dev
-```
-Vite proxies `/api/*` requests directly to Django at `http://127.0.0.1:8000`.
+## What It Does
+- **Trip Budgets & Safety Cushion:** Set a total trip budget and reserve 0–30% as an emergency buffer to track your true spendable funds.
+- **Daily Pacing:** Automatically calculates your safe daily spend and pacing status.
+- **Group Split & Multi-Currency:** Plan in `INR`, `USD`, `EUR`, `GBP`, `JPY`, `AED`, `THB`, or `SGD`, split costs across travelers, and track who paid each expense.
+- **Expense Insights & CSV Export:** Tag expenses as `Essential`, `Experience`, or `Splurge`, view charts, and export trip expenses to CSV.
+- **Instant Demo Mode:** Try the app in one click with pre-seeded sample trips and expenses.
 
 ---
 
-## 🚀 Deployment Options
+## Prerequisites
+- **Python 3.10+**
+- **Node.js 18+** (with `npm`)
 
-### Option A: All-in-One on Render (Recommended — Free Tier)
-This repo includes `render.yaml` and `build.sh`. Django serves both the REST API (`/api/*`) and the built React SPA (`dist/`) via WhiteNoise.
-1. Push this repository to your GitHub account.
-2. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint** and select your repo.
-3. Render automatically provisions the PostgreSQL database (`travelwise-db`) and web service (`travelwise-app`), runs `./build.sh`, and starts Gunicorn.
+---
 
-### Option B: Split Deployment (Backend on Render + Frontend on Vercel or Firebase)
-1. Deploy the backend on Render (using `render.yaml`).
-2. **Vercel**: Import the repo in Vercel (`vercel.json` is preconfigured), set environment variable `VITE_API_URL=https://<your-render-service>.onrender.com`, and deploy.
-3. **Firebase Hosting**:
-   ```bash
-   # Build with your Render API URL
-   VITE_API_URL=https://<your-render-service>.onrender.com npm run build
-   firebase init hosting   # select/create a Firebase project (public dir: dist, SPA: Yes)
-   firebase deploy --only hosting
-   ```
+## How to Run Locally
+
+Open **two terminals** in the project root folder (`travelwise-budget-planner-main`).
+
+### Terminal 1 — Start the Backend (Django)
+
+**Windows (PowerShell):**
+```powershell
+python -m venv travel_budget_backend\.venv
+travel_budget_backend\.venv\Scripts\python.exe -m pip install -r requirements.txt
+travel_budget_backend\.venv\Scripts\python.exe travel_budget_backend\manage.py migrate
+travel_budget_backend\.venv\Scripts\python.exe travel_budget_backend\manage.py runserver
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv travel_budget_backend/.venv
+travel_budget_backend/.venv/bin/python -m pip install -r requirements.txt
+travel_budget_backend/.venv/bin/python travel_budget_backend/manage.py migrate
+travel_budget_backend/.venv/bin/python travel_budget_backend/manage.py runserver
+```
+
+The backend API runs at `http://127.0.0.1:8000` (using SQLite automatically—no database setup required).
+
+---
+
+### Terminal 2 — Start the Frontend (React + Vite)
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+*(On macOS / Linux, use `npm install` and `npm run dev`.)*
+
+---
+
+### Open the App
+Visit **`http://localhost:5173`** in your browser while both terminals are running.
