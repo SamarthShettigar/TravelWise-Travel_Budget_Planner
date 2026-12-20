@@ -5,8 +5,10 @@ databases:
 services:
   - type: web
     name: travelwise-app
-    runtime: docker
+    runtime: python
     plan: free
+    buildCommand: ./build.sh
+    startCommand: cd travel_budget_backend && gunicorn travel_budget_backend.wsgi:application --bind 0.0.0.0:$PORT
     healthCheckPath: /api/health/
     envVars:
       - key: DJANGO_DEBUG
