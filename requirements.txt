@@ -5,3 +5,5 @@ django-cors-headers>=4.3.0
 pytz>=2023.3
 sqlparse>=0.4.4
 asgiref>=3.7.2
+google-genai>=1.0.0
+python-dotenv>=1.0.0

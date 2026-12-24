@@ -7,6 +7,7 @@ import Trips from './pages/Trips';
 import Expenses from './pages/Expenses';
 import Reports from './pages/Reports';
 import Profile from './pages/Profile';
+import ChatWidget from './components/Chat/ChatWidget';
 
 export default function App() {
   const [view, setView] = useState('landing');
@@ -58,6 +59,8 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {isLoggedIn && view !== 'landing' && view !== 'auth' && <ChatWidget />}
     </div>
   );
 }
